@@ -35,4 +35,4 @@ contracts/hardhat/cache
 contracts/hardhat/artifacts
 contracts/hardhat/coverage
 contracts/hardhat/node_modules
-lib/
+/lib/
