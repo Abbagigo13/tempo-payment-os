@@ -6,7 +6,7 @@
 // Demonstrates the policy engine as a standalone function — no React,
 // no browser, no network.
 
-import { evaluatePayment } from "../src/lib/policyEngine.js";
+import { evaluatePayment } from "../src/dashboard/lib/policyEngine.js";
 
 const hoursAgo = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString();
 

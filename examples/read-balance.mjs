@@ -6,8 +6,8 @@
 // Reads a TIP-20 balance from the Tempo Moderato testnet.
 // Requires an internet connection. Uses the public RPC, no credentials.
 
-import { publicClient } from "../src/lib/tempo.js";
-import { TIP20_ABI, formatTokenAmount } from "../src/lib/tip20.js";
+import { publicClient } from "../src/dashboard/lib/tempo.js";
+import { TIP20_ABI, formatTokenAmount } from "../src/dashboard/lib/tip20.js";
 
 const DEFAULT_ADDRESS = "0x0000000000000000000000000000000000000001";
 const DEFAULT_TOKEN = "0x20c0000000000000000000000000000000000000"; // pathUSD

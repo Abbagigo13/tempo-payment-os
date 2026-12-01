@@ -2,7 +2,7 @@
 
 The policy engine is a pure function. Given a proposed payment, the current payment history, and the enabled policies, it returns a decision.
 
-It lives in `src/lib/policyEngine.js`, and its tests are in `src/lib/policyEngine.test.js`.
+It lives in `src/dashboard/lib/policyEngine.js`, and its tests are in `src/dashboard/lib/policyEngine.test.js`.
 
 This is the **browser** policy engine. For rules enforced on-chain, see the [policy vault](vault.md).
 
@@ -58,7 +58,7 @@ Blocked beats approval. Approval beats allowed.
 | 2 | Large payment approval | Amount over $1,000: approval. |
 | 3 | New recipient review | Recipient has no prior Completed payment: approval. Disabled by default. |
 
-Policy definitions live in `src/data/demoData.js`.
+Policy definitions live in `src/dashboard/data/demoData.js`.
 
 ### Details of the daily limit
 
@@ -77,7 +77,7 @@ IDs are converted with `Number()`, so `"1"` and `1` behave the same.
 
 ## Adding a new policy
 
-1. Add the definition to `initialPolicies` in `src/data/demoData.js`:
+1. Add the definition to `initialPolicies` in `src/dashboard/data/demoData.js`:
 
 ```js
 {
@@ -89,7 +89,7 @@ IDs are converted with `Number()`, so `"1"` and `1` behave the same.
 }
 ```
 
-1. Add a `case 4:` in the `runPolicy` switch in `src/lib/policyEngine.js`:
+1. Add a `case 4:` in the `runPolicy` switch in `src/dashboard/lib/policyEngine.js`:
 
 ```js
 function runPolicy(policy, context) {
@@ -117,7 +117,7 @@ function memoRequired({ proposedPayment }) {
 }
 ```
 
-1. Add a test in `src/lib/policyEngine.test.js`.
+1. Add a test in `src/dashboard/lib/policyEngine.test.js`.
 
 That's the whole extension pattern. Policies are just functions that return one of three outcomes.
 

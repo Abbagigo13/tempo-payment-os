@@ -1,5 +1,39 @@
 # Tempo Payment OS
 
+A programmable payment control plane for stablecoin workflows on Tempo. This repository contains the marketing landing page and the Payment OS dashboard in one app.
+
+Built with [Arc Studio](https://studio.arc.io)
+
+## Routes
+
+| Path | What it is |
+| --- | --- |
+| `/` | Dark landing page: how it works, features, documentation overview, FAQs |
+| `/app` | Dashboard overview |
+| `/app/payments`, `/app/policies`, `/app/automation`, `/app/developers` | Dashboard pages |
+
+## Tech stack
+
+React 18, TypeScript and JavaScript, Vite, Tailwind CSS, React Router, viem, Vitest, Solidity (Hardhat) for the policy vault.
+
+## Development
+
+Prerequisites: [Bun](https://bun.sh) (or Node.js 18+ with npm).
+
+```bash
+bun install
+bun run dev      # start the dev server
+bun run test     # run the unit tests
+bun run build    # production build
+bun run check    # lint and typecheck
+```
+
+### Environment variables
+
+None.
+
+---
+
 > **A programmable payment control plane built on Tempo.**
 >
 > A developer-first layer for defining, controlling, automating, and observing stablecoin payment workflows—without forcing every application to build its own payment infrastructure.
@@ -280,51 +314,17 @@ No paid API dependency
 
 Project layout
 src/
-  components/
-    ActivityPanel.jsx
-    NetworkPanel.jsx
-    PaymentDrawer.jsx
-    PaymentModal.jsx
-    PaymentTable.jsx
-    PolicyCard.jsx
-    Sidebar.jsx
-    StatCard.jsx
-    Topbar.jsx
-    WalletPanel.jsx
-  data/
-    demoData.js
-  hooks/
-    useActivity.js
-    usePayments.js
-    usePolicies.js
-    useTempoStatus.js
-    useWallet.js
-    useWorkflows.js
-  lib/
-    activityLog.js
-    formatters.js
-    policyEngine.js
-    policyEngine.test.js
-    tempo.js
-    tip20.js
-    tip20Abi.js
-    wallet.js
-  pages/
-    Automation.jsx
-    Dashboard.jsx
-    Developers.jsx
-    Payments.jsx
-    Policies.jsx
-  App.jsx
-  index.css
-  main.jsx
-docs/
-  getting-started.md
-  policy-engine.md
-  tempo-integration.md
-examples/
-  evaluate-policy.mjs
-  read-balance.mjs
+  landing/            Landing page (route /)
+  dashboard/          Payment OS dashboard (route /app)
+    components/       Panels, drawers, modals, sidebar
+    pages/            Overview, Payments, Policies, Automation, Developers
+    hooks/            Payments, policies, workflows, wallet, Tempo status, vault
+    lib/              Policy engine, Tempo and TIP-20 adapters, wallet, vault, storage
+    data/             Demo data
+  App.tsx             Routes
+docs/                 Guides
+examples/             Runnable policy and balance examples
+contracts/hardhat/    Policy vault contract and its Hardhat tests
 
   . Technology stack
 Area Technology Cost approach

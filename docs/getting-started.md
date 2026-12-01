@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open the URL that Vite prints (usually http://localhost:5173).
+Open the URL that Vite prints (usually http://localhost:5173). The landing page is at `/` and the dashboard is at `/app`.
 
 That's it. No environment variables, no database, no API keys.
 
@@ -28,12 +28,12 @@ That's it. No environment variables, no database, no API keys.
 npm test
 ```
 
-28 tests, all green, covering the policy engine and the local storage helpers.
+All tests should pass. They cover the policy engine, the local storage helpers and the vault payment records.
 
-The smart contract has its own tests, which run with Hardhat from the `contracts` folder:
+The smart contract has its own tests, which run with Hardhat from the `contracts/hardhat` folder:
 
 ```bash
-cd contracts
+cd contracts/hardhat
 npm install
 npx hardhat test
 ```

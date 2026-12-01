@@ -16,7 +16,7 @@ The policy vault is a smart contract that enforces payment rules **on-chain**. T
 | Approval threshold | 1,000 pathUSD |
 | Deployment transaction | `0xfa04b8aa86cb847e6f6f0fdb2d11b358cb1ca24640c574f329f3bbef95c4eaf8` |
 
-Source: `contracts/src/PolicyVault.sol`. The deployment record is `contracts/deployments/moderato.json`.
+Source: `contracts/hardhat/src/PolicyVault.sol`. The deployment record is `contracts/hardhat/deployments/moderato.json`.
 
 ## How it works
 
@@ -80,7 +80,7 @@ The panel reads state through the network's Multicall3 contract in two requests,
 
 ## Working on the contract
 
-All commands run in the `contracts` folder.
+All commands run in the `contracts/hardhat` folder.
 
 ```powershell
 npm install
@@ -98,7 +98,7 @@ node scripts/export-abi.mjs                            # updates the ABI and add
 node scripts/vault-status.mjs                          # reads the vault's state from the chain
 ```
 
-The deployer key is generated locally and saved in `contracts/.env`, which Git ignores. Fund that address from the Tempo faucet, never reuse the key anywhere else, and never commit it.
+The deployer key is generated locally and saved in `contracts/hardhat/.env`, which Git ignores. Fund that address from the Tempo faucet, never reuse the key anywhere else, and never commit it.
 
 ## What has been tested
 

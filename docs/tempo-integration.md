@@ -11,13 +11,13 @@ This app talks to the Tempo Moderato testnet, both reading chain state and submi
 | Explorer | `https://explore.testnet.tempo.xyz` |
 | Currency symbol | `USD` |
 
-Defined in `src/lib/tempo.js` as `tempoTestnet`.
+Defined in `src/dashboard/lib/tempo.js` as `tempoTestnet`.
 
 ## Reading
 
 ```js
-import { publicClient } from "../src/lib/tempo";
-import { TIP20_ABI } from "../src/lib/tip20Abi";
+import { publicClient } from "../src/dashboard/lib/tempo";
+import { TIP20_ABI } from "../src/dashboard/lib/tip20Abi";
 
 const raw = await publicClient.readContract({
   address: "0x20c0000000000000000000000000000000000000", // pathUSD
@@ -33,10 +33,10 @@ See `examples/read-balance.mjs` for a runnable version.
 
 The write path is:
 
-1. The user connects a wallet via EIP-6963 (`src/hooks/useWallet.js`).
+1. The user connects a wallet via EIP-6963 (`src/dashboard/hooks/useWallet.js`).
 2. The user picks a token, recipient, and amount in the Wallet panel, and optionally a memo.
-3. The policy engine evaluates the transfer (`handleWalletSend` in `src/App.jsx`). A blocked transfer stops here and is never sent to the wallet. An "approval" result shows a warning in the confirm box.
-4. The app calls `sendTip20Transfer` (`src/lib/wallet.js`), which validates the addresses, checks that the wallet is on Tempo Moderato, reads the token's decimals, rejects zero amounts, and checks the memo length.
+3. The policy engine evaluates the transfer (`handleWalletSend` in `src/dashboard/DashboardApp.jsx`). A blocked transfer stops here and is never sent to the wallet. An "approval" result shows a warning in the confirm box.
+4. The app calls `sendTip20Transfer` (`src/dashboard/lib/wallet.js`), which validates the addresses, checks that the wallet is on Tempo Moderato, reads the token's decimals, rejects zero amounts, and checks the memo length.
 5. The wallet extension signs and submits.
 6. The app waits for the transaction receipt (up to 60 seconds) and checks that it succeeded.
 7. The result is shown with an explorer link and recorded in the payment history.
@@ -62,7 +62,7 @@ TIP-20 tokens support a 32-byte memo on transfers through `transferWithMemo(to, 
 - The memo is also saved as the description of the payment in the app's history.
 - Block explorers may show the unused padding bytes as extra symbols after the text. The memo itself is correct. To read it back, strip the null characters.
 
-The conversion lives in `encodeMemo` in `src/lib/wallet.js`.
+The conversion lives in `encodeMemo` in `src/dashboard/lib/wallet.js`.
 
 ## Important notes
 
@@ -79,7 +79,7 @@ await walletClient.writeContract({
 });
 ```
 
-**Decimals must be read from the contract.** pathUSD uses 6 decimals, not 18. Never hardcode this. `getTokenDecimals()` in `src/lib/tip20.js` reads and caches the value.
+**Decimals must be read from the contract.** pathUSD uses 6 decimals, not 18. Never hardcode this. `getTokenDecimals()` in `src/dashboard/lib/tip20.js` reads and caches the value.
 
 **Wallet support is limited.** Verified with MetaMask. OKX Wallet cannot sign Tempo transactions: the fee estimator fails and the Confirm button stays disabled. Any EIP-6963 wallet is worth trying, but MetaMask is the known-working path today.
 
@@ -98,13 +98,13 @@ The app saves its state in the browser's local storage, so it survives a page re
 | `tempo-payment-os:policies:v1` | Which policies are switched on or off |
 | `tempo-payment-os:workflows:v1` | Each workflow's status and last run result |
 
-Policy and workflow definitions (names, descriptions, payment templates) always come from `src/data/demoData.js`. Only the settings above are saved on top of them, so a change to a definition in code shows up even if someone already has saved data.
+Policy and workflow definitions (names, descriptions, payment templates) always come from `src/dashboard/data/demoData.js`. Only the settings above are saved on top of them, so a change to a definition in code shows up even if someone already has saved data.
 
 Saved data is validated when it is loaded. Damaged data is ignored and the app falls back to the sample data. The version in each key (`v1`) is there so a future change to the saved format can use a new key without breaking old data.
 
 Because the history is saved, the daily spending limit also survives a reload. To clear it, use the **Reset demo data** button on the Dashboard. It deletes all four saved items and reloads the page with the sample data. It does not affect your wallet connection or anything on-chain.
 
-The storage helpers are in `src/lib/storage.js`.
+The storage helpers are in `src/dashboard/lib/storage.js`.
 
 ## Known limitations
 
